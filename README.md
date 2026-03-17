@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo Windsurf
 
-## Getting Started
+Aplicación demo construida con Next.js (App Router) y Tailwind CSS. Incluye un API mock servido con Bun para exponer posts y talks, y pruebas con Jest + React Testing Library.
 
-First, run the development server:
+## Requisitos previos
+- Node.js 18+ y npm
+- Bun 1.x (solo necesario para correr el API local)
 
+## Instalación
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Frontend (Next.js)
+- Desarrollo: `npm run dev` levanta la app en http://localhost:3000.
+- Build de producción: `npm run build`.
+- Servir el build: `npm run start` (requiere haber ejecutado el build).
+- Linter: `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Backend local (API con Bun)
+- Datos servidos desde `lib/posts.ts` y `lib/talks.ts`.
+- Endpoints disponibles:
+  - `GET /posts`
+  - `GET /posts/:slug`
+  - `GET /talks`
+  - `GET /talks/:slug`
+- Puerto por defecto: `4000` (puedes sobrescribir con la variable `PORT`).
+- Ejecutar en local (requiere Bun):
+```bash
+npm run bun:server
+# o directamente
+bun run server.ts
+```
+Mantén este proceso en otra terminal si también ejecutas el frontend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pruebas (Jest + React Testing Library)
+- Ejecutar una vez: `npm test`.
+- Modo watch: `npm run test:watch`.
+- Filtrar por nombre: `npm test -- <pattern>` (usa el patrón de Jest, p. ej. `npm test -- PostCard`).
+Los tests viven en `__tests__/` y corren en entorno `jsdom`.
 
-## Learn More
+## Scripts disponibles
+| Script | Comando | Uso |
+| --- | --- | --- |
+| `dev` | `next dev` | Servidor frontend en desarrollo |
+| `build` | `next build` | Compilación de producción |
+| `start` | `next start` | Servir la build generada |
+| `lint` | `eslint` | Revisar lint del proyecto |
+| `test` | `jest` | Ejecutar la suite de tests una vez |
+| `test:watch` | `jest --watch` | Ejecutar tests en modo watch |
+| `bun:server` | `bun run server.ts` | Servir el API mock con Bun |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## FAQ rápida
+- ¿Puedo correr frontend y backend a la vez? Sí: ejecuta `npm run dev` y `npm run bun:server` en terminales separadas.
