@@ -39,6 +39,25 @@ Mantén este proceso en otra terminal si también ejecutas el frontend.
 - Filtrar por nombre: `npm test -- <pattern>` (usa el patrón de Jest, p. ej. `npm test -- PostCard`).
 Los tests viven en `__tests__/` y corren en entorno `jsdom`.
 
+## Pruebas E2E (Playwright)
+- Ubicación: `__tests__/e2e`. Configuración en `playwright.config.ts`.
+- Requisitos:
+  1. Instalar navegadores de Playwright (una vez): `npx playwright install --with-deps`
+  2. Servidor Next en marcha: `npm run dev` (usa baseURL `http://localhost:3000/`).
+  3. Backend Bun en marcha: `npm run bun:server` (sirve el API en `http://localhost:4000/`).
+- Ejecutar toda la suite: `npm run test:e2e`
+- Ejecutar un archivo específico: `npx playwright test __tests__/e2e/blog.spec.ts`
+- Ejecutar en un proyecto/device puntual:
+  - Chromium (desktop): `npx playwright test __tests__/e2e/blog.spec.ts --project=chromium`
+  - Firefox (desktop): `npx playwright test __tests__/e2e/blog.spec.ts --project=firefox`
+  - Safari (desktop WebKit): `npx playwright test __tests__/e2e/blog.spec.ts --project=webkit`
+  - Safari móvil emulado (iPhone 15 Pro): `npx playwright test __tests__/e2e/blog.spec.ts --project=mobile-safari`
+  - Chrome móvil emulado (Pixel 7): `npx playwright test __tests__/e2e/blog.spec.ts --project=mobile-chrome`
+- Reporte HTML: `npx playwright show-report`
+- Ver un trace de un fallo: `npx playwright show-trace test-results/<ruta-del-trace>.zip`
+- UI runner (opcional): `npx playwright test --ui`
+
+
 ## Scripts disponibles
 | Script | Comando | Uso |
 | --- | --- | --- |
